@@ -3,8 +3,7 @@ import streamlit as st
 import tensorflow as tf
 from PIL import Image
 
-from road import core
-from road.app import make_handler
+import core
 
 
 @st.cache_resource
@@ -21,4 +20,4 @@ if upload:
         st.error("The file is not a readable image.")
     else:
         st.image(image, width=350)
-        st.text(make_handler(load_model())(image))
+        
