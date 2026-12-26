@@ -1,0 +1,8 @@
+-r requirements.txt
+gradio
+matplotlib
+pre-commit
+pytest
+pytest-cov
+ruff
+bandit
