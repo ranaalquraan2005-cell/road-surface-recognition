@@ -8,7 +8,7 @@ import core
 
 @st.cache_resource
 def load_model():
-    return tf.keras.models.load_model(core.model_path())
+    return tf.keras.models.load_model("road_model_m3.keras")
 
 
 st.title("Road Surface Condition Recognition")
@@ -20,4 +20,5 @@ if upload:
         st.error("The file is not a readable image.")
     else:
         st.image(image, width=350)
-        
+        r = core.predict(load_model(), image)
+        st.success(f"Road condition: {r['label']} ({r['confidence']:.1%})")
